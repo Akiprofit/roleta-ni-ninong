@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 180" role="img" aria-label="Wheel wordmark logo concept">
+  <g transform="translate(90 90)">
+    <circle r="72" fill="#101431" stroke="#f5c542" stroke-width="5"/>
+    <path d="M0 0 L0 -62 A62 62 0 0 1 53.7 -31 Z" fill="#c8102e"/>
+    <path d="M0 0 L53.7 -31 A62 62 0 0 1 53.7 31 Z" fill="#f5c542"/>
+    <path d="M0 0 L53.7 31 A62 62 0 0 1 0 62 Z" fill="#1b2a6b"/>
+    <path d="M0 0 L0 62 A62 62 0 0 1 -53.7 31 Z" fill="#7a1fa2"/>
+    <path d="M0 0 L-53.7 31 A62 62 0 0 1 -53.7 -31 Z" fill="#c8102e"/>
+    <path d="M0 0 L-53.7 -31 A62 62 0 0 1 0 -62 Z" fill="#1b2a6b"/>
+    <g stroke="#fff7e0" stroke-width="2.5"><line x1="0" y1="-62" x2="0" y2="62"/><line x1="-53.7" y1="-31" x2="53.7" y2="31"/><line x1="53.7" y1="-31" x2="-53.7" y2="31"/></g>
+    <circle r="18" fill="#05030f" stroke="#f5c542" stroke-width="3"/>
+    <circle r="4" fill="#ffe89a"/>
+    <polygon points="0,-84 -10,-66 10,-66" fill="#f5c542" stroke="#7a0a1d" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Arial Black,Segoe UI Black,sans-serif" font-weight="900" fill="#fff7e0">
+    <text x="185" y="78" font-size="44">ROLETA</text>
+    <text x="185" y="128" font-size="44" fill="#f5c542">NI NINONG</text>
+  </g>
+</svg>

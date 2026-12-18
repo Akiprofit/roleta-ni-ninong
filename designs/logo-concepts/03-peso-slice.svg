@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Peso slice wheel logo concept">
+  <defs>
+    <filter id="n"></filter>
+  </defs>
+  <g transform="translate(128 128)">
+    <circle r="108" fill="#101431" stroke="#f5c542" stroke-width="6"/>
+    <circle r="96" fill="none" stroke="#a9791c" stroke-width="2"/>
+    <!-- slices -->
+    <path d="M0 0 L0 -96 A96 96 0 0 1 83.1 -48 Z" fill="#1b2a6b"/>
+    <path d="M0 0 L83.1 -48 A96 96 0 0 1 83.1 48 Z" fill="#5b1a9c"/>
+    <path d="M0 0 L83.1 48 A96 96 0 0 1 0 96 Z" fill="#7a0a1d"/>
+    <path d="M0 0 L0 96 A96 96 0 0 1 -83.1 48 Z" fill="#1b2a6b"/>
+    <path d="M0 0 L-83.1 48 A96 96 0 0 1 -83.1 -48 Z" fill="#5b1a9c"/>
+    <!-- winning slice highlighted -->
+    <path d="M0 0 L-83.1 -48 A96 96 0 0 1 0 -96 Z" fill="#f5c542"/>
+    <!-- separators -->
+    <g stroke="#ffe89a" stroke-width="3" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-96"/>
+      <line x1="0" y1="0" x2="83.1" y2="-48"/>
+      <line x1="0" y1="0" x2="83.1" y2="48"/>
+      <line x1="0" y1="0" x2="0" y2="96"/>
+      <line x1="0" y1="0" x2="-83.1" y2="48"/>
+      <line x1="0" y1="0" x2="-83.1" y2="-48"/>
+    </g>
+    <!-- peso in winning slice -->
+    <g fill="#140a05" font-family="Arial Black,Segoe UI Black,sans-serif" font-weight="900" text-anchor="middle">
+      <text x="-36" y="-42" font-size="46">?</text>
+    </g>
+    <!-- hub -->
+    <circle r="28" fill="#05030f" stroke="#f5c542" stroke-width="4"/>
+    <circle r="6" fill="#ffe89a"/>
+    <!-- pointer -->
+    <polygon points="0,-124 -15,-98 15,-98" fill="#c8102e" stroke="#ffe89a" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="0" cy="-98" r="5" fill="#fff3c4" stroke="#c8102e" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-intensity="high">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05030f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Roleta ni Ninong" />
+    <meta
+      name="description"
+      content="Roleta ni Ninong — an offline party prize wheel for ninongs and ninangs."
+    />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Roleta ni Ninong</title>
+  </head>
+  <body>
+    <div id="app" data-screen="stage">
+      <div class="stage-lights" aria-hidden="true">
+        <span class="stage-lights__beam stage-lights__beam--left"></span>
+        <span class="stage-lights__beam stage-lights__beam--right"></span>
+        <span class="stage-lights__beam stage-lights__beam--center"></span>
+        <span class="stage-lights__floor"></span>
+      </div>
+
+      <header id="topbar" class="topbar">
+        <div class="brand">
+          <img class="brand__logo" src="/logo.svg" alt="" aria-hidden="true" width="48" height="48" />
+          <div class="brand__text">
+            <h1 id="brand-title" class="brand__title">ROLETA NI NINONG</h1>
+          </div>
+        </div>
+        <nav class="topbar__actions" aria-label="Main controls">
+          <button id="btn-history" data-testid="btn-history" class="chip-btn" type="button">History</button>
+          <button id="btn-prizes" data-testid="btn-prizes" class="chip-btn" type="button">Prizes</button>
+          <button id="btn-settings" data-testid="btn-settings" class="chip-btn" type="button">Settings</button>
+          <button id="btn-present" data-testid="btn-present" class="chip-btn chip-btn--gold" type="button" aria-pressed="false">Fullscreen</button>
+        </nav>
+      </header>
+
+      <main id="stage" class="stage">
+        <div id="hud" class="hud">
+          <div class="hud__pill">
+            <span class="hud__led" aria-hidden="true"></span>
+            <span class="hud__label">SPIN DURATION</span>
+            <strong id="hud-duration" data-testid="hud-duration">15s</strong>
+          </div>
+          <div class="hud__pill">
+            <span class="hud__led hud__led--red" aria-hidden="true"></span>
+            <span class="hud__label">STATUS</span>
+            <strong id="hud-status" data-testid="hud-status">READY</strong>
+          </div>
+        </div>
+
+        <section id="wheel-stage" class="wheel-stage" aria-label="Roleta prize wheel">
+          <div class="wheel-stage__halo" aria-hidden="true"></div>
+          <div id="wheel-frame" class="wheel-frame">
+            <div class="wheel-frame__marquee" aria-hidden="true"></div>
+            <div class="wheel-frame__inner">
+              <canvas id="wheel-canvas" data-testid="wheel-canvas" role="img" aria-label="Roleta prize wheel with configured peso amounts"></canvas>
+            </div>
+            <div id="wheel-pointer" data-testid="wheel-pointer" class="wheel-pointer" aria-hidden="true">
+              <span class="wheel-pointer__gem"></span>
+            </div>
+          </div>
+        </section>
+
+        <div id="prize-strip" data-testid="prize-strip" class="prize-strip" aria-label="Configured prizes"></div>
+
+        <div class="controls">
+          <button id="btn-spin" data-testid="btn-spin" class="spin-btn" type="button">
+            <span class="spin-btn__shine" aria-hidden="true"></span>
+            <span id="btn-spin-label" class="spin-btn__label">SPIN!</span>
+          </button>
+          <button id="btn-shuffle" data-testid="btn-shuffle" class="btn-shuffle" type="button">
+            <span class="btn-shuffle__label">SHUFFLE PRIZES</span>
+          </button>
+        </div>
+      </main>
+
+      <button id="btn-exit-present" class="exit-present" type="button" hidden>Exit Presentation</button>
+      <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+      <div id="app-toast" class="app-toast" data-testid="app-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+      <dialog id="dialog-prizes" class="panel-dialog" aria-labelledby="prizes-title"></dialog>
+      <dialog id="dialog-settings" class="panel-dialog" aria-labelledby="settings-title"></dialog>
+      <dialog id="dialog-history" class="panel-dialog" aria-labelledby="history-title"></dialog>
+      <dialog id="dialog-result" class="result-dialog" data-testid="result-screen" aria-labelledby="result-title"></dialog>
+      <dialog id="dialog-confirm" class="panel-dialog panel-dialog--confirm" aria-labelledby="confirm-title">
+        <div class="panel__header"><h2 id="confirm-title" class="panel__title">Confirm</h2></div>
+        <div class="panel__body"><p id="confirm-message"></p></div>
+        <div class="panel__footer">
+          <button id="btn-confirm-cancel" class="btn btn--ghost" type="button">Cancel</button>
+          <button id="btn-confirm-ok" class="btn btn--danger" type="button">Confirm</button>
+        </div>
+      </dialog>
+      <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+      <noscript><p class="noscript">Roleta ni Ninong needs JavaScript to run.</p></noscript>
+    </div>
+    <script type="module" src="/src/js/app.js"></script>
+  </body>
+</html>

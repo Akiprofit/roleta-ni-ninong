@@ -1,0 +1,476 @@
+/* Roleta ni Ninong — keyframes, stage motion, intensity controls & reduced motion.
+ * Owned by RNN-005 (stage motion), RNN-010 (result reveal keyframes), RNN-013 (presentation). */
+
+@keyframes spin-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 5px rgba(245, 197, 66, 0.16),
+      0 14px 34px rgba(200, 16, 46, 0.45),
+      inset 0 3px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -6px 0 rgba(0, 0, 0, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 0 7px rgba(245, 197, 66, 0.3),
+      0 18px 46px rgba(255, 45, 75, 0.65),
+      inset 0 3px 0 rgba(255, 255, 255, 0.4),
+      inset 0 -6px 0 rgba(0, 0, 0, 0.25);
+  }
+}
+
+@keyframes spot-sway-left {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes spot-sway-right {
+  from {
+    transform: rotate(7deg);
+  }
+  to {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes spot-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes marquee-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes halo-throb {
+  from {
+    opacity: 0.65;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes frame-vibrate {
+  0% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 1px 0;
+  }
+  50% {
+    translate: 0 -1px;
+  }
+  75% {
+    translate: -1px 0;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Stage beam sway */
+.stage-lights__beam--left {
+  animation: spot-sway-left 7s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+
+.stage-lights__beam--right {
+  animation: spot-sway-right 8s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+
+.stage-lights__beam--center {
+  animation: spot-pulse 9s ease-in-out infinite alternate;
+}
+
+.stage-lights__beam--left,
+.stage-lights__beam--right {
+  transform-origin: top center;
+}
+
+/* Spin state intensifies the room. */
+body.is-spinning .stage-lights__beam--left {
+  animation-duration: 3.2s;
+  opacity: 1;
+}
+
+body.is-spinning .stage-lights__beam--right {
+  animation-duration: 3.6s;
+  opacity: 1;
+}
+
+body.is-spinning .stage-lights__beam--center {
+  animation-duration: 2.4s;
+}
+
+body.is-spinning .wheel-frame__marquee {
+  animation-duration: 4.5s;
+}
+
+body.is-spinning .spin-btn {
+  animation: none;
+}
+
+/* Animation intensity */
+html[data-intensity='low'] .stage-lights__beam,
+html[data-intensity='low'] .wheel-frame__marquee {
+  animation-play-state: paused;
+  opacity: 0.35;
+}
+
+html[data-intensity='low'] .spin-btn {
+  animation: none;
+}
+
+html[data-intensity='low'] .stage-lights {
+  opacity: 0.5;
+}
+
+html[data-intensity='medium'] .stage-lights {
+  opacity: 0.8;
+}
+
+/* === RNN-010 result reveal choreography === */
+@keyframes result-rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes result-spot-sweep {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: skewX(-8deg) translateX(-3%);
+  }
+  50% {
+    opacity: 0.9;
+    transform: skewX(8deg) translateX(3%);
+  }
+}
+
+@keyframes result-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-6deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.12) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes result-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes result-amount-bounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) translateY(30px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.14) translateY(-6px);
+  }
+  75% {
+    transform: scale(0.96) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes result-bulb-chase {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes result-shimmer {
+  0% {
+    background-position: -160% 0;
+  }
+  100% {
+    background-position: 260% 0;
+  }
+}
+
+.result--reveal .result__kicker {
+  animation: result-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.result--reveal .result__subtitle {
+  animation: result-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.result--reveal .result__amount {
+  animation: result-amount-bounce 0.68s cubic-bezier(0.22, 1.3, 0.36, 1) 0.18s both;
+}
+
+.result--reveal .result__star {
+  animation: result-pop 0.5s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+
+.result--reveal .result__actions {
+  animation: result-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+}
+
+.result--reveal .result__lights span:nth-child(1) {
+  animation: result-spot-sweep 2.6s ease-in-out infinite;
+}
+
+.result--reveal .result__lights span:nth-child(2) {
+  animation: result-spot-sweep 3.1s ease-in-out 0.2s infinite;
+}
+
+.result--reveal .result__lights span:nth-child(3) {
+  animation: result-spot-sweep 2.9s ease-in-out 0.1s infinite;
+}
+
+.result--reveal .result__lights span:nth-child(4) {
+  animation: result-spot-sweep 3.4s ease-in-out 0.3s infinite;
+}
+
+/* === RNN-011 history === */
+@keyframes history-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === RNN-013 presentation === */
+@keyframes present-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 6px 22px rgba(0, 0, 0, 0.55),
+      0 0 0 2px rgba(245, 197, 66, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 6px 22px rgba(0, 0, 0, 0.55),
+      0 0 0 5px rgba(245, 197, 66, 0.55);
+  }
+}
+
+/* Prize shuffle (visual-only): values appear to swap around. */
+@keyframes prize-chip-shuffle {
+  0% {
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+    opacity: 1;
+  }
+  35% {
+    transform: translateY(-7px) scale(0.96);
+    filter: blur(0.6px);
+    opacity: 0.72;
+  }
+  65% {
+    transform: translateY(6px) scale(1.03);
+    filter: blur(0.2px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+@keyframes wheel-shuffle-wobble {
+  0% {
+    transform: scale(1) rotate(0deg);
+    filter: saturate(1) brightness(1);
+  }
+  25% {
+    transform: scale(0.992) rotate(-1.2deg);
+    filter: saturate(1.15) brightness(1.04);
+  }
+  50% {
+    transform: scale(1.004) rotate(1deg);
+    filter: saturate(1.2) brightness(1.06);
+  }
+  75% {
+    transform: scale(0.994) rotate(-0.8deg);
+    filter: saturate(1.12) brightness(1.03);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: saturate(1) brightness(1);
+  }
+}
+
+.presentation-mode .exit-present:not(.is-blocked) {
+  animation: present-pulse 3.2s ease-in-out infinite;
+}
+
+/* === RNN-010 result reveal (is-revealed, authoritative) === */
+@keyframes result-star-pop {
+  from {
+    transform: scale(0.4) rotate(-18deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes result-drop {
+  from {
+    transform: translateY(-26px) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes result-fade-up {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes result-amount-pop {
+  0% {
+    transform: scale(0.35) rotate(-5deg);
+    opacity: 0;
+  }
+  62% {
+    transform: scale(1.09) rotate(1.5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes result-sway-a {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes result-sway-b {
+  from {
+    transform: rotate(9deg);
+  }
+  to {
+    transform: rotate(-9deg);
+  }
+}
+
+.result.is-revealed .result__star {
+  animation: result-star-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.result.is-revealed .result__kicker {
+  animation: result-drop 0.55s cubic-bezier(0.2, 1.2, 0.3, 1) both;
+}
+
+.result.is-revealed .result__subtitle {
+  animation: result-fade-up 0.5s ease-out 0.18s both;
+}
+
+.result.is-revealed .result__amount {
+  animation: result-amount-pop 0.8s cubic-bezier(0.18, 1.45, 0.35, 1) 0.28s both;
+}
+
+.result.is-revealed .result__actions {
+  animation: result-fade-up 0.5s ease-out 0.85s both;
+}
+
+.result.is-revealed .result__lights span {
+  animation:
+    result-sway-a 5.5s ease-in-out infinite alternate,
+    spot-pulse 1.6s ease-in-out infinite alternate;
+}
+
+.result.is-revealed .result__lights span:nth-child(2) {
+  animation:
+    result-sway-b 6.2s ease-in-out 0.2s infinite alternate,
+    spot-pulse 1.8s ease-in-out infinite alternate;
+}
+
+.result.is-revealed .result__lights span:nth-child(3) {
+  animation:
+    result-sway-a 6.8s ease-in-out 0.1s infinite alternate-reverse,
+    spot-pulse 1.5s ease-in-out infinite alternate;
+}
+
+.result.is-revealed .result__lights span:nth-child(4) {
+  animation:
+    result-sway-b 5.9s ease-in-out 0.3s infinite alternate-reverse,
+    spot-pulse 1.9s ease-in-out infinite alternate;
+}
+
+/* Reduced motion: halt every decorative animation & transition. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .stage-lights__beam,
+  .wheel-stage__halo {
+    display: none;
+  }
+}

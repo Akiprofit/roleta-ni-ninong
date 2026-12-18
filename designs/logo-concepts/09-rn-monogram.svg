@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="RN monogram logo concept">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#ffe89a"/><stop offset="100%" stop-color="#c9971e"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#05030f"/>
+  <rect x="16" y="16" width="224" height="224" rx="44" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <!-- monogram R + N fused -->
+  <g fill="#f5c542">
+    <!-- R -->
+    <path d="M52 196 L52 60 L112 60 C144 60 164 78 164 106 C164 128 152 144 132 150 L168 196 L140 196 L110 154 L82 154 L82 196 Z M82 86 L82 130 L108 130 C126 130 136 122 136 108 C136 94 126 86 108 86 Z" fill-rule="evenodd"/>
+    <!-- N (interlocked) -->
+    <path d="M150 196 L150 92 L176 92 L204 148 L204 92 L228 92 L228 196 L202 196 L174 140 L174 196 Z"/>
+  </g>
+  <!-- pointer notch cut effect -->
+  <polygon points="128,16 114,48 142,48" fill="#c8102e" stroke="#ffe89a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="128" cy="52" r="4" fill="#ffe89a"/>
+  <!-- subtle wheel arc -->
+  <path d="M60 214 A100 100 0 0 0 196 214" fill="none" stroke="#a9791c" stroke-width="3" stroke-linecap="round"/>
+  <text x="128" y="236" text-anchor="middle" font-family="Arial Black,Segoe UI Black,sans-serif" font-size="14" font-weight="800" fill="#fff7e0" letter-spacing="5">NI NINONG</text>
+</svg>
